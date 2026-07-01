@@ -1,0 +1,19 @@
+// Time Complexity : O(n)
+// Space Complexity : O(n)
+class Solution {
+public:
+    vector<int> runningSum(vector<int>& nums) {
+        // Create an output array of size equal to given nums size...
+        vector<int> output(nums.size());
+        // Base case: if the array is empty...
+        if(nums.size() == 0)
+            return output;
+        // Set output[0] = nums[0]...
+        output[0] = nums[0];
+        // Traverse all elements through the for loop...
+        for(int idx = 1; idx < nums.size(); idx++) {
+            // Storing the running sum...
+            output[idx] = output[idx-1] + nums[idx];
+        } return output;     // Return the running sum of nums...
+    }
+};
